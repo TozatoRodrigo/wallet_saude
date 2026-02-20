@@ -1,0 +1,15 @@
+PHR has been installed.
+
+1. Ensure Sealed Secret "phr-secrets" exists in namespace {{ .Values.namespace }} with:
+   - DATABASE_URL or DATABASE_USER, DATABASE_PASSWORD
+   - REDIS_URL or REDIS_HOST/PASSWORD
+   - JWT_SECRET
+   - ENCRYPTION_MASTER_KEY
+   - RESEND_API_KEY, EMAIL_FROM
+   - MINIO_ACCESS_KEY, MINIO_SECRET_KEY
+
+2. Web: https://{{ .Values.ingress.web.host }}
+   API: https://{{ .Values.ingress.api.host }}
+
+3. Run migrations on the API pod if using Prisma/TypeORM:
+   kubectl exec -n {{ .Values.namespace }} deploy/phr-api -- node dist/migrate.js

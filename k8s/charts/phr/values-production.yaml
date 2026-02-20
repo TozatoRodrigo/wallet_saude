@@ -1,0 +1,36 @@
+namespace: phr
+
+api:
+  replicas: 2
+  image:
+    tag: main
+  hpa:
+    minReplicas: 2
+    maxReplicas: 10
+
+web:
+  replicas: 2
+  image:
+    tag: main
+
+worker:
+  replicas: 2
+  image:
+    tag: main
+
+postgres:
+  storage: 50Gi
+
+redis:
+  storage: 2Gi
+
+minio:
+  storage: 200Gi
+
+ingress:
+  tls:
+    clusterIssuer: letsencrypt-prod
+
+backup:
+  schedule: "0 */6 * * *"
+  retentionDays: 30

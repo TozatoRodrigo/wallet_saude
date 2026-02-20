@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "phr.fullname" . }}-config
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "phr.labels" . | nindent 4 }}
+data:
+  NODE_ENV: production
+  API_PORT: "3000"
+  WEB_PORT: "3001"
+  DATABASE_HOST: {{ include "phr.fullname" . }}-postgres
+  DATABASE_PORT: "5432"
+  DATABASE_NAME: phr_db
+  REDIS_HOST: {{ include "phr.fullname" . }}-redis
+  REDIS_PORT: "6379"
+  MINIO_ENDPOINT: {{ include "phr.fullname" . }}-minio
+  MINIO_PORT: "9000"
+  MINIO_USE_SSL: "false"

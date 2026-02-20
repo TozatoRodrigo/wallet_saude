@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Env and secrets (never commit)
+.env
+.env.local
+.env.*.local
+!.env.example
+*.pem
+secrets/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Test
+coverage/
+.nyc_output/
+
+# Docker
+.docker/
+
+# K8s local (do not commit decrypted secrets)
+k8s/sealed-secrets/*.decrypted.yaml
+
+# Lock files and temp
+.~lock.*
+*.tmp

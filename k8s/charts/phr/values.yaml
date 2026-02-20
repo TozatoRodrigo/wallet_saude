@@ -1,0 +1,107 @@
+nameOverride: phr
+fullnameOverride: phr
+namespace: phr
+
+api:
+  replicas: 1
+  image:
+    repository: ghcr.io/org/phr-api
+    tag: latest
+    pullPolicy: Always
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+  hpa:
+    minReplicas: 1
+    maxReplicas: 5
+    targetCPU: 70
+    targetMemory: 80
+
+web:
+  replicas: 1
+  image:
+    repository: ghcr.io/org/phr-web
+    tag: latest
+    pullPolicy: Always
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+  apiUrl: https://api.phr.example.com
+  appUrl: https://phr.example.com
+
+worker:
+  replicas: 1
+  image:
+    repository: ghcr.io/org/phr-api
+    tag: latest
+    pullPolicy: Always
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+postgres:
+  enabled: true
+  image: postgres:16-alpine
+  storage: 10Gi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+redis:
+  enabled: true
+  image: redis:7-alpine
+  storage: 1Gi
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+minio:
+  enabled: true
+  image: minio/minio:latest
+  storage: 50Gi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+ingress:
+  className: traefik
+  web:
+    host: phr.example.com
+  api:
+    host: api.phr.example.com
+  tls:
+    enabled: true
+    clusterIssuer: letsencrypt-prod
+
+backup:
+  enabled: true
+  schedule: "0 */6 * * *"
+  retentionDays: 30
+  s3Bucket: phr-backups
+
+monitoring:
+  enabled: false

@@ -1,0 +1,53 @@
+{{- if .Values.backup.enabled }}
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "phr.fullname" . }}-backup
+  namespace: {{ .Values.namespace }}
+  labels:
+    app.kubernetes.io/component: backup
+    {{- include "phr.labels" . | nindent 4 }}
+spec:
+  schedule: {{ .Values.backup.schedule | quote }}
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+          restartPolicy: OnFailure
+          containers:
+            - name: backup
+              image: postgres:16-alpine
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -e
+                  TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+                  FILENAME="phr_backup_${TIMESTAMP}.sql.gz"
+                  pg_dump "$DATABASE_URL" | gzip > /tmp/"${FILENAME}"
+                  echo "Backup ${FILENAME} completed (upload to S3 configured separately)"
+              envFrom:
+                - secretRef:
+                    name: {{ include "phr.fullname" . }}-secrets
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  cpu: 500m
+                  memory: 512Mi
+              volumeMounts:
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: tmp
+              emptyDir:
+                sizeLimit: 1Gi
+{{- end }}

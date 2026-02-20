@@ -1,0 +1,48 @@
+{
+  "name": "PHR — Meu Prontuário de Saúde",
+  "short_name": "PHR Saúde",
+  "description": "Seus documentos de saúde organizados, seguros e sempre com você.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1565C0",
+  "categories": ["health", "medical", "lifestyle"],
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Cartão de Emergência",
+      "short_name": "Emergência",
+      "url": "/emergency-card",
+      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Novo Documento",
+      "short_name": "Upload",
+      "url": "/documents/upload",
+      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "96x96" }]
+    }
+  ],
+  "share_target": {
+    "action": "/documents/upload",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [{ "name": "file", "accept": ["image/*", "application/pdf"] }]
+    }
+  }
+}

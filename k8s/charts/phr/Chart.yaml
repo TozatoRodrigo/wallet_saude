@@ -1,0 +1,12 @@
+apiVersion: v2
+name: phr
+description: PHR (Personal Health Record) - API, Web PWA, Worker, PostgreSQL, Redis, MinIO
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - phr
+  - health
+  - pwa
+maintainers:
+  - name: PHR Team

@@ -1,0 +1,33 @@
+namespace: phr-staging
+
+api:
+  replicas: 1
+  image:
+    tag: staging
+  hpa:
+    minReplicas: 1
+    maxReplicas: 2
+
+web:
+  replicas: 1
+  image:
+    tag: staging
+  apiUrl: https://api.staging.phr.example.com
+  appUrl: https://staging.phr.example.com
+
+worker:
+  replicas: 1
+  image:
+    tag: staging
+
+ingress:
+  web:
+    host: staging.phr.example.com
+  api:
+    host: api.staging.phr.example.com
+  tls:
+    clusterIssuer: letsencrypt-staging
+
+backup:
+  schedule: "0 */12 * * *"
+  retentionDays: 7
